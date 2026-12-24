@@ -45,7 +45,7 @@ export function render(all) {
       both('Inquiries with an error the demo did not flag', (s) => String(s.unnoticed)),
       ...(grok ? [
         ['Median time per inquiry', 'under 0.1 s', `${(grok.summary.medianMs / 1000).toFixed(1)} s`],
-        ['Cost of the run', '$0', `$${grok.costUsd.toFixed(3)}`],
+        ...(Number.isFinite(grok.costUsd) ? [['Cost of the run', '$0', '$' + grok.costUsd.toFixed(3)]] : []),
       ] : []),
     ]), '', 'By topic:', '', table(tags.map((t) => [t, ...[offline, grok].map((r) => cell(r, (s) => (s.tags[t] ? `${s.tags[t].passed} of ${s.tags[t].cases}` : 'none')))]))];
 
@@ -65,10 +65,11 @@ export function render(all) {
   });
 
   const run = present.map((s) => s.grok).find(Boolean);
+  const archive = run?.recordsNote ? ' One run on synthetic data. [Check the saved fields and scoring method](../../grok-evaluation.md).' : '';
   const status = anyGrok
     ? `Grok API results were recorded with \`${run.model}\`, reasoning effort \`${run.effort}\`, on ${run.date.slice(0, 10)}.`
     : 'The Grok API has not been called yet. Its column fills in after the first approved run.';
-  return `# Offline demo reader and Grok API, side by side\n\nBoth readers get the same inquiries and the same scoring. ${status}\n\n${parts.join('\n\n')}\n`;
+  return `# Offline demo reader and Grok API, side by side\n\nBoth readers get the same inquiries and the same scoring. ${status}${archive}\n\n${parts.join('\n\n')}\n`;
 }
 
 /** The short version for the README, between the two markers. */
