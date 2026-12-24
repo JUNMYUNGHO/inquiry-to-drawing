@@ -149,7 +149,7 @@ function renderPoints(result) {
     answers.length > 0 && el('div', { className: 'answers' }, ...answers.map((a) => el('button', { type: 'button', textContent: a.en, onclick: () => takeAnswer(a) }))));
   const title = { conflict: 'Contradiction: ask the customer', unit: 'Unit: ask the customer', unclear: 'Not settled: ask the customer', missing: 'Missing: ask the customer' };
   const items = [
-    ...(state.handOff ? [item('stop', 'Passed to an engineer', state.handOff.note)] : []),
+    ...(state.handOff ? [item('stop', 'Passed to an engineer', state.handOff.note || state.handOff.reason)] : []),
     ...result.questions.map((q) => item('ask', title[q.reason], q.en, q.answers)),
     ...result.blockers.map((b) => item('stop', 'An engineer has to decide', b.en)),
     ...result.corrections.map((c) => item('changed', 'Changed by a design rule', c.en)),
@@ -402,7 +402,7 @@ function showRecorded(runs) {
     say('customer', 'Customer', t.message);
     for (const [row, report] of read) {
       const grok = report.reader === 'grok';
-      say(report.reader, grok ? 'Grok' : 'Offline demo reader', row.turns[i].reply || 'No reply.', { who: `Recorded test run, ${grok ? report.model : 'fixed rules, no AI model'}`, calls: row.turns[i].calls });
+      say(report.reader, grok ? 'Grok' : 'Offline demo reader', row.turns[i].reply || (report.recordsNote ? 'Only the final fields were saved. See the comparison below.' : 'No reply.'), { who: `Recorded test run, ${grok ? report.model : 'fixed rules, no AI model'}`, calls: row.turns[i].calls });
     }
   });
   for (const [row, report] of read) {
