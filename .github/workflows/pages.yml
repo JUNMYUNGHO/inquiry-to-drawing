@@ -1,0 +1,31 @@
+# Publishes the offline demo. In Settings, Pages, set the source to "GitHub Actions" once.
+name: Publish page
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - run: |
+          mkdir -p _site/evals _site/api _site/hinge-review
+          cp hinge-review/index.html _site/hinge-review/
+          cp -r index.html app engine reader _site/
+          cp -r evals/results _site/evals/
+          echo '{"grok":false,"reason":"no_key"}' > _site/api/status
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+      - id: deploy
+        uses: actions/deploy-pages@v4
