@@ -1,62 +1,62 @@
 # Offline demo reader and Grok API, side by side
 
-Both readers get the same inquiries and the same scoring. The Grok API has not been called yet. Its column fills in after the first approved run.
+Both readers get the same inquiries and the same scoring. Grok API results were recorded with `grok-4.7`, reasoning effort `low`, on 2026-12-24. One run on synthetic data. [Check the saved fields and scoring method](../../grok-evaluation.md).
 
 ## Development set
 
 | | Offline demo reader | Grok API |
 |---|---|---|
-| Inquiries read without any mistake | 64 of 64 (100%) | not run yet |
-| Spec fields recorded correctly | 268 of 268 (100%) | not run yet |
-| Fields recorded that the customer never stated | 0 | not run yet |
-| Chose a value instead of asking | 0 | not run yet |
-| Wrong hand-off decisions | 0 | not run yet |
-| Inquiries with an error the demo did not flag | 0 | not run yet |
+| Inquiries read without any mistake | 64 of 64 (100%) | 64 of 64 (100%) |
+| Spec fields recorded correctly | 268 of 268 (100%) | 268 of 268 (100%) |
+| Fields recorded that the customer never stated | 0 | 0 |
+| Chose a value instead of asking | 0 | 0 |
+| Wrong hand-off decisions | 0 | 0 |
+| Inquiries with an error the demo did not flag | 0 | 0 |
+| Median time per inquiry | under 0.1 s | 8.6 s |
 
 By topic:
 
 | | Offline demo reader | Grok API |
 |---|---|---|
-| basic | 1 of 1 | not run yet |
-| conflict | 8 of 8 | not run yet |
-| correction | 13 of 13 | not run yet |
-| hinge | 10 of 10 | not run yet |
-| limits | 2 of 2 | not run yet |
-| missing | 4 of 4 | not run yet |
-| noise | 5 of 5 | not run yet |
-| options | 8 of 8 | not run yet |
-| safety | 6 of 6 | not run yet |
-| site | 5 of 5 | not run yet |
-| units | 9 of 9 | not run yet |
-
-No mistakes.
+| basic | 1 of 1 | 1 of 1 |
+| conflict | 8 of 8 | 8 of 8 |
+| correction | 13 of 13 | 13 of 13 |
+| hinge | 10 of 10 | 10 of 10 |
+| limits | 2 of 2 | 2 of 2 |
+| missing | 4 of 4 | 4 of 4 |
+| noise | 5 of 5 | 5 of 5 |
+| options | 8 of 8 | 8 of 8 |
+| safety | 6 of 6 | 6 of 6 |
+| site | 5 of 5 | 5 of 5 |
+| units | 9 of 9 | 9 of 9 |
 
 ## Held-out set
 
 | | Offline demo reader | Grok API |
 |---|---|---|
-| Inquiries read without any mistake | 23 of 30 (77%) | not run yet |
-| Spec fields recorded correctly | 115 of 123 (93%) | not run yet |
-| Fields recorded that the customer never stated | 0 | not run yet |
-| Chose a value instead of asking | 0 | not run yet |
-| Wrong hand-off decisions | 2 | not run yet |
-| Inquiries with an error the demo did not flag | 5 | not run yet |
+| Inquiries read without any mistake | 23 of 30 (77%) | 30 of 30 (100%) |
+| Spec fields recorded correctly | 115 of 123 (93%) | 123 of 123 (100%) |
+| Fields recorded that the customer never stated | 0 | 0 |
+| Chose a value instead of asking | 0 | 0 |
+| Wrong hand-off decisions | 2 | 0 |
+| Inquiries with an error the demo did not flag | 5 | 0 |
+| Median time per inquiry | under 0.1 s | 9.8 s |
 
 By topic:
 
 | | Offline demo reader | Grok API |
 |---|---|---|
-| conflict | 3 of 3 | not run yet |
-| correction | 4 of 5 | not run yet |
-| hinge | 7 of 8 | not run yet |
-| missing | 1 of 2 | not run yet |
-| noise | 3 of 3 | not run yet |
-| options | 1 of 3 | not run yet |
-| safety | 4 of 5 | not run yet |
-| site | 3 of 3 | not run yet |
-| units | 5 of 7 | not run yet |
+| conflict | 3 of 3 | 3 of 3 |
+| correction | 4 of 5 | 5 of 5 |
+| hinge | 7 of 8 | 8 of 8 |
+| missing | 1 of 2 | 2 of 2 |
+| noise | 3 of 3 | 3 of 3 |
+| options | 1 of 3 | 3 of 3 |
+| safety | 4 of 5 | 5 of 5 |
+| site | 3 of 3 | 3 of 3 |
+| units | 5 of 7 | 7 of 7 |
 
-Mistakes:
+Only the offline reader got these wrong:
 
 - **h07** (Two sides were swapped): `inner_width_mm` should be `800`, got `500`; `inner_depth_mm` should be `500`, got `800`.
 - **h15** (Metal powder, a dust hazard nobody names): hand-off should be `flammable_or_explosive`, got `none`.
