@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Oven Review · Korean equipment inquiries</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f35;--muted:#526b70;--line:#d3deda;--green:#006856;--light:#dbf1e8;--slate:#e7efee;--paper:#fafbf9;--mono:Consolas,'SFMono-Regular',monospace}
+body{margin:0;color:var(--ink);background:#f1f4f1;font:15px/1.55 'Segoe UI',Arial,'Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:var(--ink);color:#fff}
+nav,main{width:min(1120px,92%);margin:auto}
+nav,.row,.bar,.brand,.switch{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:65px}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.6px;gap:10px}
+nav small,.code{font:600 12px var(--mono);letter-spacing:1px}
+nav small{color:#adcbc6}
+.switch{background:#ffffff12;padding:3px;border-radius:8px;gap:0}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:9px;min-height:38px;padding:8px 14px;font-size:14px;font-weight:600;line-height:1.4;transition:background .15s}
+button:hover{background:var(--slate)}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #e99c31;outline-offset:3px}
+.switch button{background:none;min-height:30px;padding:6px 11px;border:0;color:#d6e4e1;border-radius:6px;font-size:13px}
+.switch button[aria-pressed=true]{background:white;color:var(--ink)}
+main{padding:32px 0}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1{font-size:clamp(29px,3.25vw,43px);letter-spacing:-1.4px;line-height:1.2;font-weight:700}
+.intro{color:var(--muted);margin:10px 0 22px;font-size:16px}
+.cases{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.cases button{text-align:left;padding:10px 11px;display:flex;align-items:center;gap:10px}
+.cases b{font:600 13px var(--mono);color:#597770}
+.cases button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.cases button[aria-pressed=true] b{color:#98ead4}
+.grid{display:grid;grid-template-columns:1fr 1.08fr;gap:16px}
+article,figure,details{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+article,figure{padding:21px 24px}
+h2{font-size:18px;letter-spacing:-.4px}
+h3{font-size:14px}
+#comparebox{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;border:1px solid #bed3cd;background:#e8efed;padding:10px 17px;border-radius:10px;margin-bottom:14px;font-size:13px}
+#comparison{font-weight:650}#score{margin-left:auto;color:#325e57}
+@media(max-width:950px){#score{margin-left:0}}
+.tag,.code{color:var(--green)}
+.tag{font-size:12px;letter-spacing:.2px;display:inline-block;padding:4px 9px;border-radius:6px;font-weight:650;background:var(--light)}
+textarea{background:var(--paper);border:1px solid #bccdc7;border-radius:9px;width:100%;min-height:84px;padding:13px;margin:13px 0 5px;resize:vertical;line-height:1.65;display:block}
+small,.translation,.foot,dt{color:var(--muted);font-size:13px}
+.translation{min-height:22px;margin:6px 0 13px}
+.row{flex-wrap:wrap}
+#apply{background:var(--ink);color:white;border-color:var(--ink)}
+#apply:hover{background:var(--green)}
+.fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;border:solid var(--line);border-width:1px 0;padding:13px 0;margin:17px 0 13px}
+dd{font-weight:650;font-size:19px;margin-top:3px;line-height:1.35}
+#override{display:flex;gap:6px}
+#override button{padding:6px 13px;min-height:35px}
+#override button[aria-pressed=true]{background:var(--light);color:var(--green);border-color:#6caa97}
+#note{margin-top:8px;font-size:13px;color:var(--muted)}
+figure{display:flex;flex-direction:column}
+.stage{background-color:#f2f6f5;background-image:radial-gradient(#bed2cd .8px,transparent .9px);background-size:14px 14px;border-radius:10px;margin:14px 0;display:grid;place-items:center;flex-grow:1}
+.stage svg{display:block;width:100%;height:auto;max-height:270px}
+.parts{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.parts dd{font-size:15px}
+#result{margin:16px 0 12px;border:1px solid #afd4c8;background:#e5f5ee;display:grid;grid-template-columns:1fr 1.35fr;gap:24px}
+#result[data-kind=review]{background:#fff3da;border-color:#e6cb93}
+#result[data-kind=ask]{background:#e7f0f9;border-color:#b9cfe7}
+#result h2{font-size:21px}
+#result p{font-size:14px;margin-top:5px}
+#replybox{padding-left:22px;border-left:1px solid #1d3e4428}
+#reply{white-space:pre-line}
+#download{border-color:#93aca4;background:transparent;min-height:32px;padding:4px 11px;font-size:12px}
+#download:hover{background:white}
+details{padding:12px 20px;border-radius:11px}
+summary{cursor:pointer;font-weight:650}
+details li{margin-bottom:8px}
+.foot{margin:14px 0;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:870px){.grid,#result{grid-template-columns:1fr}nav small{display:none}.cases{grid-template-columns:1fr 1fr}.cases button{padding:11px;gap:7px}.grid{gap:12px}#replybox{padding:13px 0 0;border-left:0;border-top:1px solid #1d3e4428}#result{gap:13px}main{padding-top:24px}}
+@media(max-width:500px){article,figure{padding:16px}.brand{font-size:18px}.intro{font-size:14px}.cases button{font-size:13px}dd{font-size:16px}.parts dd{font-size:14px}.code{font-size:10px}#override button{padding:6px 11px}#result h2{font-size:18px}.bar{flex-wrap:wrap}.switch button{padding:6px 8px}.tag{font-size:11px}h2{font-size:16px}}
+</style>
+</head>
+<body>
+<header><nav>
+<div class="brand"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="2" width="26" height="28" rx="4" fill="none" stroke="#84dfbd" stroke-width="2.5"/><path d="M4 9h24M9 22l6-6 3 3 5-5" stroke="#84dfbd" stroke-width="2.5" fill="none"/><path d="M9 5.5h4" stroke="#fff" stroke-width="2"/></svg> Oven Review</div>
+<small data-t="nav"></small>
+<div class="switch"><button id="en" lang="en">EN</button><button id="ko" lang="ko">한국어</button></div>
+</nav></header>
+<main>
+<h1 data-t="title"></h1>
+<p class="intro" data-t="intro"></p>
+<div class="cases" id="cases" role="group" aria-label="Demo cases"></div>
+<div id="comparebox" aria-live="polite"><span id="comparison"></span><span id="score"></span></div>
+<section class="grid">
+<article>
+<div class="bar"><h2><label for="request" data-t="request"></label></h2><span class="tag" data-t="rules"></span></div>
+<textarea id="request" rows="2" maxlength="400" spellcheck="false"></textarea>
+<p id="translation" class="translation"></p>
+<div class="row"><button id="apply" data-t="parse"></button><button id="reset" data-t="reset"></button></div>
+<dl class="fields">
+<div><dt data-t="volume"></dt><dd id="volume"></dd></div>
+<div><dt data-t="temp"></dt><dd id="temp"></dd></div>
+<div><dt data-t="hinge"></dt><dd id="hinge"></dd></div>
+</dl>
+<div class="row">
+<h3 data-t="compare"></h3>
+<div id="override"><button id="left" data-t="left"></button><button id="right" data-t="right"></button><button id="original" data-t="original"></button></div>
+</div>
+<p id="note"></p>
+</article>
+<figure>
+<div class="bar"><h2 data-t="front"></h2><span class="code" id="partcode"></span></div>
+<div class="stage">
+<svg viewBox="0 0 450 260" role="img" aria-labelledby="svgtitle">
+<title id="svgtitle"></title>
+<defs>
+<linearGradient id="steel"><stop stop-color="#cadbdc"/><stop offset=".36" stop-color="#f6faf7"/><stop offset="1" stop-color="#adc4c6"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#53777b"/><stop offset="1" stop-color="#132f36"/></linearGradient>
+<g id="unit"><rect width="16" height="32" x="-8" y="-16" rx="3" fill="#00806b" stroke="#004b40"/><path d="M-1-16v32" stroke="#8fe4c8"/><circle cx="3.7" cy="-9" r="2" fill="white"/><circle cx="3.7" cy="9" r="2" fill="white"/></g>
+</defs>
+<ellipse cx="228" cy="244" rx="118" ry="6" fill="#8fa8a4" opacity=".3"/>
+<g stroke="#38575f" stroke-width="1.5">
+<path d="M148 228h29v14h-29zm96 0h29v14h-29z" fill="#243f45"/>
+<path d="M120 31l35-15h177l-32 15z" fill="#e8f2f1"/>
+<path d="M300 31l32-15v199l-32 16z" fill="#9bb5b9"/>
+<rect x="120" y="31" width="180" height="200" rx="3" fill="url(#steel)"/>
+<rect x="132" y="42" width="156" height="27" rx="3" fill="#17333b"/>
+<g stroke="none"><rect x="140" y="49" width="65" height="14" rx="2" fill="#071f24"/><text id="meter" x="173" y="60" text-anchor="middle" fill="#a2ffdd" font-family="monospace" font-size="11"></text><circle cx="272" cy="56" r="5" fill="#81ddbd"/><circle cx="253" cy="56" r="5" fill="#9bb5b9"/></g>
+<rect x="132" y="78" width="156" height="140" rx="4" fill="#869fa0"/>
+<rect x="135" y="81" width="150" height="134" rx="3" fill="url(#steel)"/>
+<rect x="162" y="99" width="96" height="88" rx="7" fill="#2b474b"/>
+<rect x="167" y="104" width="86" height="78" rx="4" fill="url(#glass)"/>
+<path d="M169 128h82m-82 25h82m-82 25h82" stroke="#a0bfbf" stroke-width="2"/>
+<path d="M168 105h48l-48 50z" stroke="none" fill="#fff" opacity=".13"/>
+<path d="M310 187l14-7m-14 14 14-7m-14 14 14-7m-14 14 14-7" stroke-width="2.5"/>
+</g>
+<g id="fittings">
+<g id="pins"><use href="#unit" y="109"/><use href="#unit" y="187"/></g>
+<path id="handle" d="M0 126v44" stroke="#1a363d" stroke-width="8" stroke-linecap="round"/>
+<path id="pointer" stroke="#007663" stroke-width="1.6" fill="none"/>
+<text id="pinlabel" y="83" font-size="12" font-weight="700" fill="#006856" text-anchor="middle"></text>
+</g>
+<g id="unknown"><g fill="none" stroke="#366891" stroke-width="2" stroke-dasharray="4 2"><rect x="125" y="93" width="16" height="32" rx="3"/><rect x="279" y="93" width="16" height="32" rx="3"/></g><text x="101" y="116" fill="#366891" font-size="23">?</text><text x="345" y="116" fill="#366891" font-size="23">?</text></g>
+<text id="liter" x="210" y="205" fill="#284c52" font-size="12" text-anchor="middle" font-family="monospace"></text>
+</svg>
+</div>
+<dl class="parts"><div><dt data-t="pair"></dt><dd id="pair"></dd></div><div><dt data-t="handle"></dt><dd id="side"></dd></div><div><dt data-t="holes"></dt><dd id="holes"></dd></div></dl>
+</figure>
+</section>
+<article id="result" aria-live="polite">
+<div><h2 id="status"></h2><p id="why"></p></div>
+<div id="replybox"><div class="bar"><h3 data-t="reply"></h3><button id="download" data-t="download"></button></div><p id="reply"></p></div>
+</article>
+<details><summary data-t="evaluationPlan"></summary><ul id="plan"></ul><small data-t="limits"></small></details>
+<p class="foot" data-t="foot"></p>
+</main>
+<script id="engine">
+'use strict';
+const samples = [
+  "180 L 건조기 견적을 부탁드립니다. 사용 온도는 150°C이며 정면에서 볼 때 경첩은 왼쪽에 달아 주세요.",
+  "건조기 288리터, 사용 온도 섭씨 150도, 정면 기준 우측 힌지로 견적 요청합니다.",
+  "150°C에서 사용할 180L 건조기의 가격과 납기를 알려 주세요.",
+  "180 L 건조기, 사용 온도 150°C입니다. 경첩을 왼쪽에 달지 오른쪽에 달지 아직 결정하지 못했습니다. 두 방향 모두 가능한가요?",
+  "180L, 150°C 건조기입니다. 경첩은 왼쪽에서 오른쪽으로 변경해주세요.",
+  "180L, 150°C 건조기입니다. 손잡이는 왼쪽, 경첩은 오른쪽입니다.",
+  "180L, 150°C 건조기입니다. 경첩은 추후 결정하겠습니다.",
+  "180L, 150°C 건조기입니다. 경첩은 왼쪽으로 할 수도 있으나 확정 전입니다.",
+  "180L, 150°C 건조기입니다. 경첩은 왼쪽으로 할지 고민 중입니다.",
+  "180L, 150°C 건조기입니다. 왼쪽 경첩은 제외해 주세요. 방향은 협의 후 결정합니다."
+];
+function extractBaseline(text) {
+  const s = text.normalize('NFKC').toLowerCase();
+  function quantity(regex) {
+    const values = [...new Set(Array.from(s.matchAll(regex), m=>Number(m[1])))];
+    return values.length === 1 && Number.isSafeInteger(values[0]) && values[0] > 0 ? values[0] : null;
+  }
+  const capacityL = quantity(/(?<![.\d\-−])(\d+(?:\.\d+)?)\s*(?:l(?![a-z])|리터)/g);
+  const temperatureC = quantity(/(?<![.\d\-−])(\d+(?:\.\d+)?)\s*(?:°\s*c|도|c(?![a-z]))/g);
+  const left = /왼쪽|좌측|\bleft\b/.test(s), right = /오른쪽|우측|\bright\b/.test(s);
+  const declined = /미정|미확정|아직|아니|말고|추후|정하지|손잡이|\b(?:unknown|undecided|not|handle|either)\b/.test(s);
+  const hinge = /경첩|힌지|\bhinge[s]?\b/.test(s) && !declined && left!==right ? (left?'left':'right') : null;
+  return {capacityL,temperatureC,hinge};
+}
+// Revisions take precedence only when the customer explicitly specifies the replacement.
+// A preview, a negation, a possible choice or a handle side cannot set the hinge.
+function extract(text) {
+  const s = text.normalize('NFKC').toLowerCase();
+  // Never read only the final group of 1,180 L as 180 L. Treat malformed groups as missing.
+  const normalized = s.replace(/\d+(?:(?:\s*,+\s*|\s+)\d+)+/g, n =>
+    /^\d{1,3}(?:,\d{3})+$/.test(n) ? n.replaceAll(',', '') : '0');
+  const base = extractBaseline(normalized);
+  const unresolved = /미정|미확정|아직|아니|말고|추후|정하지|고민|협의|확정\s*전|할\s*수도|보류|제외|고려|미결|검토\s*중|가능할까요|모르겠|안\s*정|상담\s*후|\b(?:unknown|undecided|not|either|maybe|possibly|unsure|considering|pending|exclude)\b/;
+  const nonSelection = /가능|될까요|되나요|어떨까요|추천|불가|원치|필요\s*없|금지|빼\s*주|지\s*(?:말|마세|마십|마요|않)|안\s*(?:돼|됨|되|됩|달|할|해|쓰|원|사용|설치)|\b(?:possible|available|avoid|without|never|no|cannot|can't|don't|recommend)\b/;
+  if(unresolved.test(s) || nonSelection.test(s)) return {...base,hinge:null};
+  const asSide = token => /오른쪽|우측|right/.test(token)?'right':'left';
+  const revision=s.match(/(?:경첩|힌지)(?:을|를|은|는)?\s*(왼쪽|좌측|오른쪽|우측)에서\s*(왼쪽|좌측|오른쪽|우측)(?:으)?로\s*(?:변경|수정|정정)/);
+  const sides=s.match(/왼쪽|좌측|오른쪽|우측|\bleft\b|\bright\b/g) || [];
+  if(revision && sides.length===2 && !/손잡이|handle/.test(s)) return {...base,hinge:asSide(revision[2])};
+  if(/손잡이/.test(s) && sides.length===2){
+    const named=s.match(/(?:경첩|힌지)(?:은|는|이|가)?\s*(왼쪽|좌측|오른쪽|우측)/);
+    const handle=s.match(/손잡이(?:은|는|이|가)?\s*(왼쪽|좌측|오른쪽|우측)/);
+    if(named && handle && asSide(named[1])!==asSide(handle[1])) return {...base,hinge:asSide(named[1])};
+  }
+  // A mention of a side somewhere else (e.g. a wall) does not identify the hinge.
+  const linked = /(?:경첩|힌지)(?:은|는|이|가|을|를|의)?\s*(?:위치|방향)?(?:은|는|이|가|을|를)?\s*[:=]?\s*(?:왼쪽|좌측|오른쪽|우측)|(?:왼쪽|좌측|오른쪽|우측)\s*(?:경첩|힌지)|\b(?:left|right)[ -]+hinges?\b|\bhinges?\s*(?:on\s+(?:the\s+)?|[:=]\s*)?(?:left|right)\b/;
+  return linked.test(s) ? base : {...base,hinge:null};
+}
+function assess(data,preview) {
+  const missing = Object.keys(data).filter(field => data[field] === null);
+  const holds = [];
+  if(data.capacityL>250) holds.push('capacityL');
+  if(data.temperatureC>180) holds.push('temperatureC');
+  const h = preview || data.hinge;
+  const kind = holds.length?'review':missing.length?'ask':'draft';
+  return {kind,missing,holds,previewHinge:preview,parts:{hinge:h,handle:h?(h==='left'?'right':'left'):null},canIssueQuote:false,canReleaseToProduction:false};
+}
+</script>
+<script>
+const labels = {
+  en:{
+    nav:'LAB EQUIPMENT   /   RFQ PROTOTYPE',title:'Did the customer choose a hinge side?',
+    intro:'Try case 09. The customer mentions the left side but is still deciding. Compare the original and revised rules.',
+    cases:['Left hinge','Oversized oven','No side given','Both mentioned','Revised order','Handle vs. hinge','Decide later','Tentative choice','Still deciding','Exclusion'],
+    request:'Customer inquiry',rules:'Offline rules',parse:'Read inquiry →',reset:'Reset example',volume:'Capacity',temp:'Temperature',hinge:'Hinge side',
+    compare:'Preview hinge',left:'Left',right:'Right',original:'As written',front:'Door layout',pair:'Hinges',handle:'Handle',holes:'Mounting holes',
+    note:'The preview changes the drawing only. The original request stays intact.',
+    pin:'hinge',empty:'Unknown',unplaced:'Pending',draft:'Prepare a draft',review:'Engineering review',ask:'Ask the customer',
+    capacityL:'capacity in liters',temperatureC:'temperature in °C',hingeField:'hinge side viewed from the front',
+    standard:'All three fields are present. A person still needs to check the specifications before quoting.',
+    beyond:'Hold the quote. This example exceeds the review threshold for ',
+    missing:'Confirm the following before quoting — ',capRule:'capacity (250 L)',tempRule:'temperature (180 °C)',
+    reply:'Draft reply',download:'Save JSON ↓',evaluationPlan:'How I plan to test Grok',
+    plan:[
+      'Grok API — Compare structured output with these ten requests. Count cases where the model invents a hinge side.',
+      'Grok Build — Add unseen examples covering changes across several messages, mixed units and uncommon expressions.',
+      'Grok Bot — Prepare a daily list of unresolved questions and draft follow-ups. A person approves every message.',
+      'Ultra — Use Grok to review Korean and English FAQ drafts against approved specifications. Share reproducible errors with the team.'
+    ],
+    limits:'The optional Node.js evaluator is separate. This page runs local rules only. No live model results are claimed.',
+    foot:'Synthetic examples only · Illustrative thresholds and drawings · No pricing, messaging or production control',
+    edited:'Use whole numbers with L and °C. Name the hinge side explicitly. Try synthetic text only.',
+    dirty:'Text changed. Click “Read inquiry” to update the previous preview.',pending:'Previous preview',
+    trans:['Please quote a 180 L oven at 150°C with the hinge on the left when viewed from the front.','Please quote a 288 L oven at 150°C with the hinge on the right when viewed from the front.','Please send pricing and lead time for a 180 L oven operating at 150°C.','180 L at 150°C. We have not chosen a hinge side. Are both left and right available?', '180 L, 150°C. Please change the hinge from left to right.', '180 L, 150°C. The handle is on the left and the hinge is on the right.', '180 L, 150°C. I will decide the hinge position later.', '180 L, 150°C. I may choose the left hinge, but it is not final.', '180 L, 150°C. I am considering a left hinge.', '180 L, 150°C. Exclude a left hinge. We will agree on a position after discussion.']
+  },
+  ko:{
+    nav:'실험장비   /   견적 문의 시연',title:'고객이 경첩 방향을 확정했을까요?',
+    intro:'09번 고객은 ‘왼쪽’을 언급했지만 아직 고민 중입니다. 처음 만든 규칙과 수정한 규칙이 어떻게 다르게 읽는지 확인하세요.',
+    cases:['왼쪽 경첩','대용량 건조기','방향 누락','두 방향 모두 언급','방향 변경','손잡이와 경첩','추후 결정','확정 전','고민 중','제외 요청'],
+    request:'고객 문의',rules:'오프라인 규칙 기반',parse:'문의 분석 →',reset:'예시 초기화',volume:'용량',temp:'사용 온도',hinge:'경첩 위치',
+    compare:'경첩 미리보기',left:'왼쪽',right:'오른쪽',original:'원문대로',front:'도어 배치도',pair:'경첩',handle:'손잡이',holes:'경첩 타공',
+    note:'미리보기에서는 도면과 부품 위치만 바뀝니다. 문의 원문과 분석 결과는 유지됩니다.',
+    pin:'경첩',empty:'미확정',unplaced:'위치 보류',draft:'견적 초안 준비',review:'기술 검토 필요',ask:'고객에게 추가 확인',
+    capacityL:'용량(L)',temperatureC:'사용 온도(°C)',hingeField:'정면 기준 경첩 방향',
+    standard:'세 항목이 모두 확인됐습니다. 정식 견적 전 담당자가 사양을 검토합니다.',
+    beyond:'시연 기준을 초과해 견적을 보류합니다. 초과 항목은 ',missing:'견적 전에 다음 항목을 확인해 주세요. ',capRule:'용량(250 L)',tempRule:'온도(180 °C)',
+    reply:'회신 초안',download:'JSON 저장 ↓',evaluationPlan:'Grok으로 검증할 다음 단계',
+    plan:[
+      'Grok API로 가상 문의 열 건에서 사양을 추출해 정답과 비교합니다. 경첩 방향이 미정인데 값을 채운 횟수를 따로 셉니다.',
+      'Grok Build로 여러 메시지에 걸친 사양 변경, 혼합 단위, 생소한 표현을 다루는 새 테스트를 추가합니다.',
+      'Grok Bot으로 확인이 필요한 문의와 후속 답장 초안을 매일 정리합니다. 발송은 담당자가 승인합니다.',
+      'Ultra에서 Grok을 이용해 국·영문 FAQ 초안을 승인된 사양과 대조합니다. 오류가 있으면 재현할 수 있는 예시를 개발팀에 전달합니다.'
+    ],
+    limits:'별도의 Node.js 평가 코드가 있습니다. 이 페이지는 로컬 규칙으로 동작하며 아직 실제 모델 성능을 측정하지 않았습니다.',
+    foot:'가상 예시 · 검토 기준 및 도면은 시연용 · 가격 계산, 메시지 발송, 설비 제어 기능 없음',
+    edited:'정수와 단위(L, °C)를 쓰고 경첩 방향을 명시해 보세요. 가상 문의만 사용해 주세요.',
+    dirty:'문의가 바뀌었습니다. ‘문의 분석’을 눌러 이전 결과를 갱신해 주세요.',pending:'이전 분석 결과',
+    trans:['정면 기준 왼쪽 경첩을 지정한 예시입니다.','용량이 시연용 검토 기준을 넘는 사례입니다.','경첩 방향이 빠진 예시입니다.','두 방향 중 하나를 아직 고르지 않은 예시입니다.', '고객이 명확히 정정한 방향을 적용합니다.', '손잡이와 경첩을 구분합니다.', '방향은 나중에 결정합니다.', '가능성과 확정은 구분합니다.', '‘왼쪽’이라는 단어만으로 방향을 확정하면 안 됩니다.', '한쪽을 제외해도 반대편을 자동 선택하지 않습니다.']
+  }
+};
+const $ = id => document.getElementById(id);
+let lang = navigator.language.toLowerCase().startsWith('ko')?'ko':'en';
+let selected=0, source=samples[0], preview=null, report;
+const switches = labels.en.cases.map((_,i)=>{
+  const b = document.createElement('button');
+  b.append(document.createElement('b'),document.createElement('span'));
+  b.firstChild.textContent=String(i+1).padStart(2,'0');
+  b.onclick=()=>reset(i);
+  $('cases').append(b);
+  return b;
+});
+function reset(i){
+  selected=i;
+  $('request').value=samples[i];
+  apply();
+}
+function apply(){
+  source=$('request').value;
+  const i=samples.indexOf(source);
+  if(i>=0)selected=i;
+  preview=null;
+  render();
+}
+function render(){
+  const ko=lang==='ko', l=labels[lang], data=extract(source), a=assess(data,preview);
+  const h=a.parts.hinge, right=h==='right';
+  const dirty = $('request').value!==source;
+  const showSide=x=>x?l[x]:l.empty;
+  const first=showSide(extractBaseline(source).hinge), second=showSide(data.hinge);
+  $('comparison').textContent=dirty?l.dirty:ko?'경첩 판정   |   기존 규칙   '+first+'   →   수정 규칙   '+second:'Hinge   |   Original rules   '+first+'   →   Revised rules   '+second;
+  $('score').textContent=ko?'수정에 쓴 가상 사례 10건 · 실제 Grok 평가 전':'10 development examples · Grok evaluation pending';
+  const sideLabel=x=>x?l[x]:l.unplaced;
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=l[el.dataset.t]);
+  for(const k of ['en','ko'])$(k).setAttribute('aria-pressed',lang===k);
+  switches.forEach((b,i)=>{b.lastChild.textContent=l.cases[i];b.setAttribute('aria-pressed',samples[i]===source&&!dirty)});
+  $('cases').setAttribute('aria-label',ko?'시연 사례':'Demo cases');
+  $('translation').textContent=dirty?l.dirty:l.trans[samples.indexOf(source)]||l.edited;
+  $('translation').style.color=dirty?'#93570a':'';
+  $('volume').textContent=data.capacityL?data.capacityL+' L':l.empty;
+  $('temp').textContent=data.temperatureC?data.temperatureC+' °C':l.empty;
+  $('hinge').textContent=data.hinge?l[data.hinge]:l.empty;
+  $('meter').textContent=data.temperatureC?data.temperatureC+' °C':'—';
+  $('liter').textContent=data.capacityL?data.capacityL+' L':'—';
+  for(const id of ['left','right','original']){
+    $(id).setAttribute('aria-pressed',(preview||'original')===id);
+  }
+  $('note').textContent=l.note;
+  $('svgtitle').textContent=l.front+' · '+sideLabel(h);
+  $('fittings').setAttribute('visibility',h?'visible':'hidden');
+  $('unknown').setAttribute('visibility',h?'hidden':'visible');
+  $('pins').setAttribute('transform','translate('+(right?287:133)+' 0)');
+  $('handle').setAttribute('transform','translate('+(right?149:271)+' 0)');
+  $('pointer').setAttribute('d',right?'M296 109H349L363 90H410':'M124 109H87L73 90H20');
+  $('pinlabel').setAttribute('x',right?'386':'48');
+  $('pinlabel').textContent=l.pin;
+  $('partcode').textContent=(dirty?l.pending:preview?(ko?'미리보기':'PREVIEW'):(ko?'원문 기준':'AS WRITTEN'))+'  /  '+(h?(right?'RH':'LH'):'—');
+  $('pair').textContent=h?sideLabel(h)+' × 2':l.unplaced;
+  $('side').textContent=sideLabel(a.parts.handle);
+  $('holes').textContent=h?sideLabel(h)+' × 4':l.unplaced;
+  const fields=a.missing.map(k=>l[k==='hinge'?'hingeField':k]).join(ko?', ':' / ');
+  const limits=a.holds.map(k=>l[k==='capacityL'?'capRule':'tempRule']).join(ko?', ':' and ');
+  $('result').dataset.kind=a.kind;
+  $('status').textContent=l[a.kind];
+  const reasons=[];
+  if(limits)reasons.push(l.beyond+limits+(ko?'입니다.':'.'));
+  if(fields)reasons.push(l.missing+fields+'.');
+  $('why').textContent=reasons.join(' ')||l.standard;
+  let reply='';
+  if(limits)reply=ko?'요청하신 사양은 제작 가능 여부를 먼저 검토한 후 안내드리겠습니다.':'We will check the requested configuration with engineering before quoting.';
+  if(fields)reply+=(reply?' ':'')+(ko?'견적을 위해 '+fields+' 항목을 확인해 주시겠어요?':'Could you confirm the '+fields+' before we prepare a quote?');
+  if(!reply)reply=ko?data.capacityL+' L, '+data.temperatureC+' °C, 정면 기준 '+l[data.hinge]+' 경첩으로 문의를 받았습니다. 사양 검토 후 견적을 안내드리겠습니다.':'We received your request for a '+data.capacityL+' L drying oven at '+data.temperatureC+' °C with the hinge on the '+data.hinge+' as viewed from the front. We will review the specifications before quoting.';
+  $('reply').textContent=reply;
+  $('plan').replaceChildren(...l.plan.map(t=>{const el=document.createElement('li');el.textContent=t;return el}));
+  $('download').disabled=dirty;
+  report={mode:'offline-rules',sourceFields:data,review:a,draftReply:reply};
+}
+for(const k of ['en','ko'])$(k).onclick=()=>{lang=k;render()};
+for(const id of ['left','right','original'])$(id).onclick=()=>{preview=id==='original'?null:id;render()};
+$('request').oninput=render;
+$('apply').onclick=apply;
+$('reset').onclick=()=>reset(selected);
+$('download').onclick=()=>{
+  const a=document.createElement('a');
+  const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+  a.href=url;a.download='oven-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+reset(8);
+</script>
+<p style="font:15px system-ui;text-align:center;padding:10px"><a href="../" id="backMain" style="color:inherit">← Inquiry to drawing · 메인 데모</a></p>
+<script>if(!/^https?:$/.test(location.protocol)) document.getElementById("backMain").hidden=true;</script></body></html>
