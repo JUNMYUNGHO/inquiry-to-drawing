@@ -1,0 +1,6 @@
+{
+  "cases": 30,
+  "sha256": "f14ea04ea64aa92c146af33a7544ebf0ef522577c93ac67605dfacaa19378e81",
+  "locked": "2026-12-22",
+  "note": "Written and locked before the offline reader existed. Do not change a rule or a prompt because of a case in this file. If that ever happens, move the case to evals/dev and lock again."
+}
