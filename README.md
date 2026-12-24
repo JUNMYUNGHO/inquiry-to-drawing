@@ -1,18 +1,20 @@
 # Inquiry to drawing
 
-**[Grok web experiment · 30 fictional inquiries](web-trial.md)** — When a customer specifies the handle, should a drawing assume a hinge position? The web response caught five errors but filled three fields that should have stayed blank. The write-up includes the original response and a local scoring script.
+[Try a 300 L request](https://junmyungho.github.io/inquiry-to-drawing/#volume) · [Grok 4.7 results](grok-evaluation.md) · [Compare all cases](evals/results/compare.md) · [한국어](README.ko.md)
 
 A customer wants a 300 L drying oven with an interior measuring 600 × 500 × 700 mm. Those dimensions give 210 L. Which requirement should the drawing follow?
 
 Try a Korean or English request, answer follow-up questions and compare two draft drawings. **These examples are synthetic. Never fabricate from the output.**
 
-The offline rules passed 64 of 64 development cases and 23 of 30 held-out cases. Five of the seven errors went unflagged. The [hinge review](hinge-review/README.md) is a separate experiment with ten examples. Its results are counted separately.
+**A correction that changed the drawing.** A customer wrote “폭 500, 깊이 800” and then said the two numbers were reversed. The offline reader kept the original dimensions. Grok recorded 800 mm wide and 500 mm deep. On 30 held-out synthetic inquiries, the offline reader matched 23 and Grok 4.7 matched 30 in one API run. Both matched all 64 development cases. I developed the test cases and the workflow together with AI coding tools.
 
-[Open the demo](https://junmyungho.github.io/inquiry-to-drawing/) · [All test results](evals/results/compare.md) · [한국어](README.ko.md)
+[Earlier Grok web experiment](web-trial.md) · [Separate hinge review](hinge-review/README.md)
+
+The public demo runs locally in the browser. Under **Test results**, choose **Show** to compare saved specifications without sending a message to a paid API.
 
 ![The page: a customer message on the left, the drawing it produced on the right, and a question about the missing hinge side below](docs/page.png)
 
-The demo runs offline with fixed rules and needs no account or key. Support for the Grok API is prepared, but **the Grok API has not been called yet**. The section [Grok: status and plans](#grok-status-and-plans) says what exists and what does not.
+No account or API key is needed to try the demo. The [API evaluation](grok-evaluation.md) ran separately with synthetic inputs.
 
 ## The manufacturing problem
 
@@ -33,7 +35,7 @@ I work at Kukje Engineering, a Korean maker of laboratory equipment. This is my 
 ```mermaid
 flowchart LR
   M[Customer message] --> O[Offline demo reader<br>fixed rules]
-  M -.->|prepared, off by default| G[Grok API<br>function calling]
+  M -.->|private evaluation| G[Grok API<br>function calling]
   O --> C[What was said<br>set_spec, leave_open, hand_off]
   G -.-> C
   C --> E[Rules check units,<br>conflicts and limits]
@@ -86,33 +88,19 @@ npm run eval     # reads the development set again with the offline reader
 
 ## Grok: status and plans
 
-**Status: prepared, not in use.** This project has not sent a single request to the Grok API. What exists is the code for it: function calling with the three calls above through the SDK, with test cases that supply scripted answers.
+I used the Grok 4.7 API to read 94 synthetic inquiries in Korean and English. The model could record stated specifications, leave a field open or refer the request to an engineer. The same rules checked both readers. [Read the method, inspect the recorded fields and re-score them offline](grok-evaluation.md).
 
-The two modes cannot be mixed up. Grok API mode stays off unless the server has a key and `ALLOW_PAID_CALLS=yes`. The offline browser demo runs without the SDK. Keep any live evaluation on a private machine.
+The hosted demo uses fixed rules. A private server can enable paid calls with a server-side key and `ALLOW_PAID_CALLS=yes`. Running `node verify-records.mjs` checks the saved fields locally for free.
 
-**Next: one comparison under equal conditions.** Both readers get the same inquiries and the same scoring. The result will be published here, whatever it is.
-
-```bash
-npm run eval -- --reader grok --set dev                      # shows the expected cost and stops
-npm run eval -- --reader grok --set dev --approve-usd 2      # estimate checked between cases, actual spend may exceed this amount
-npm run eval -- --reader grok --set holdout --approve-usd 1
-```
-
-Three questions decide whether Grok earns a place in this workflow:
-
-1. Can it read the held-out inquiries that the rules get wrong, such as "sorry, I wrote width and depth the wrong way round"?
-2. Does it leave a field open when it should? A reader that guesses more fluently would be worse than the rules.
-3. How much reasoning effort is worth its price per inquiry?
-
-If the answers are good, the next step is to read a hand sketch or a photo of an old unit into the same spec, with the same checks behind it. I plan to build that step with Grok Build, so its work will show in the history of this repository.
+Next I want to use Grok Build for regression tests, Grok Bot to draft clarification questions for my review, and Grok through Ultra to turn approved specifications into Korean and English FAQs. The first test is whether a person who did not write the rules can produce examples that break them.
 
 ## Test results and failure cases
 
 <!-- results:start -->
 | Inquiries read without any mistake | Offline demo reader | Grok API |
 |---|---|---|
-| Development set | 64 of 64 (100%) | not run yet |
-| Held-out set | 23 of 30 (77%) | not run yet |
+| Development set | 64 of 64 (100%) | 64 of 64 (100%) |
+| Held-out set | 23 of 30 (77%) | 30 of 30 (100%) |
 <!-- results:end -->
 
 An inquiry only counts if every field, every open point and the hand-off decision are right.
@@ -135,7 +123,7 @@ The offline reader gets these seven held-out inquiries wrong:
 
 Five of the seven errors went unflagged. A safety issue and a reversed hinge are among them. The baseline is frozen so that the held-out cases remain separate from development.
 
-In both sets the reader never chose a value that the customer had left open. An automated test also feeds it 1,500 random messages and checks that it never records a hinge side unless the message names the hinge.
+In both sets the offline reader never chose a value that the customer had left open. An automated test also feeds it 1,500 random messages and checks that it never records a hinge side unless the message names the hinge.
 
 ## Limits and what comes next
 
@@ -147,7 +135,7 @@ In both sets the reader never chose a value that the customer had left open. An 
 
 In this order:
 
-1. Run the comparison with Grok described above.
+1. Review the seven disagreements with a second author and keep the original results frozen.
 2. Get a third set of inquiries from someone who has not seen the code.
 3. Show the customer a small labelled picture with every reply. A swapped depth or a hinge on the wrong side is easy to miss in a sentence and hard to miss in a picture.
 4. Add flat patterns with bending allowances to the cut list.

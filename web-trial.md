@@ -4,7 +4,7 @@
 
 One customer wanted a handle on the left. Grok web put the hinge on the right. It sounds reasonable, but the customer never confirmed the hinge. Where should the holes go? I'd ask before drawing them.
 
-I compared one response from the **Fast** mode in Grok's web app with the demo's [recorded offline output](evals/results/offline-holdout.json). The web interface didn't identify the underlying model version. The Grok API comparison is pending.
+I compared one response from the **Fast** mode in Grok's web app with the demo's [recorded offline output](evals/results/offline-holdout.json). The web interface didn't identify the underlying model version. The [separate Grok 4.7 API evaluation](grok-evaluation.md) used the full specification and a different scoring rule. The two scores measure different tasks.
 
 | Same five fields on 30 synthetic inquiries | Offline rules | Grok web, Fast |
 | --- | ---: | ---: |
@@ -45,4 +45,4 @@ The scorer checks interior width, depth and height in millimetres, maximum tempe
 
 ## 한국어 요약
 
-가상 문의 30건에서 내부 폭·깊이·높이·최고 온도·경첩 방향 다섯 항목을 대조했습니다. 다섯 항목이 모두 맞은 문의는 기존 규칙 25건, Grok 웹 빠른 모드 27건입니다. 웹 응답은 치수 정정과 순서 변경에 강했지만 고객이 확정하지 않은 경첩 방향 두 건과 높이 한 건을 채웠습니다. 이런 경우 도면에 값을 넣기 전에 고객에게 재확인하는 절차를 시험할 계획입니다. 이번 실험은 웹 채팅에서 한 차례 진행했고 정식 API 평가는 아직 진행하지 않았습니다.
+가상 문의 30건에서 내부 폭·깊이·높이·최고 온도·경첩 방향 다섯 항목을 대조했습니다. 다섯 항목이 모두 맞은 문의는 기존 규칙 25건, Grok 웹 빠른 모드 27건입니다. 웹 응답은 치수 정정과 순서 변경에 강했지만 고객이 확정하지 않은 경첩 방향 두 건과 높이 한 건을 채웠습니다. 이런 경우 도면에 값을 넣기 전에 고객에게 재확인하는 절차를 시험할 계획입니다. 이 실험은 웹 채팅에서 한 차례 진행했습니다. 이후 [Grok 4.7 API 평가](grok-evaluation.md)는 사양 전체를 별도로 채점했습니다.
