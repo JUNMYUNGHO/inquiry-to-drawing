@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inquiry to drawing</title>
+<meta name="description" content="A customer describes an oven in their own words. The page turns that into a checked spec and a CAD drawing, and asks when something is missing or contradictory. The demo runs offline.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316323D'/%3E%3Cpath d='M8 7h16v18H8zM8 12h16M12 16h8v5h-8z' fill='none' stroke='%23FBFCFC' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+<div class="layout">
+  <div class="intake">
+    <header>
+      <h1>Inquiry to drawing</h1>
+      <p>Try an oven request, check the dimensions and compare drawing revisions. All examples are synthetic. For review only. Never fabricate from this demo.</p>
+      <p><a href="./hinge-review/" style="color:inherit">Hinge review · 경첩 방향 확인 (한국어 / EN) ↗</a></p>
+    </header>
+
+    <fieldset id="mode">
+      <legend>Who reads the message</legend>
+      <label class="choice"><input type="radio" name="mode" value="offline" checked>
+        <span><b>Offline demo</b>Fixed rules on this page. No AI model, no key, nothing leaves your browser.</span></label>
+      <label class="choice" id="grok-choice"><input type="radio" name="mode" value="grok" disabled>
+        <span><b>Grok API</b><span id="grok-note">Checking whether it is switched on here.</span></span></label>
+    </fieldset>
+
+    <form id="composer">
+      <div class="pick">
+        <label for="example">Example</label>
+        <select id="example"></select>
+      </div>
+      <label for="message">Customer message</label>
+      <textarea id="message" rows="4" maxlength="2000"></textarea>
+      <p class="gloss" id="gloss"></p>
+      <div class="send">
+        <button class="primary" id="read" type="submit">Read message</button>
+        <button type="button" id="fresh">Start over</button>
+      </div>
+    </form>
+
+    <ol id="thread" aria-label="Conversation" aria-live="polite"></ol>
+    <p class="source"><a href="https://github.com/JUNMYUNGHO/inquiry-to-drawing">Source code and test results on GitHub</a></p>
+  </div>
+
+  <main>
+    <p id="state" role="status"></p>
+    <div class="tabs" role="tablist" aria-label="Result">
+      <button role="tab" id="tab-drawing" aria-controls="view-drawing" aria-selected="true">Drawing</button>
+      <button role="tab" id="tab-compare" aria-controls="view-compare" aria-selected="false" tabindex="-1">Compare</button>
+      <button role="tab" id="tab-quote" aria-controls="view-quote" aria-selected="false" tabindex="-1">Quote draft</button>
+      <button role="tab" id="tab-work" aria-controls="view-work" aria-selected="false" tabindex="-1">Work order</button>
+      <button role="tab" id="tab-tests" aria-controls="view-tests" aria-selected="false" tabindex="-1">Test results</button>
+    </div>
+    <section id="view-drawing" role="tabpanel" aria-labelledby="tab-drawing"><div class="sheet" id="sheet"></div></section>
+    <section id="view-compare" role="tabpanel" aria-labelledby="tab-compare" hidden></section>
+    <section class="page" id="view-quote" role="tabpanel" aria-labelledby="tab-quote" hidden></section>
+    <section class="page" id="view-work" role="tabpanel" aria-labelledby="tab-work" hidden></section>
+    <section class="page" id="view-tests" role="tabpanel" aria-labelledby="tab-tests" hidden></section>
+
+    <div class="below" id="below">
+      <div>
+        <h2>To settle before approval</h2>
+        <ul id="points"></ul>
+        <h2>Approval</h2>
+        <form id="approval"></form>
+      </div>
+      <form id="spec">
+        <h2>What the customer said</h2>
+        <p class="hint">Empty fields were not mentioned. You can correct any field by hand.</p>
+        <div class="fields" id="fields"></div>
+      </form>
+    </div>
+  </main>
+</div>
+<script type="module" src="app/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "inquiry-to-drawing",
+  "version": "0.2.0",
+  "description": "Turns a free-text inquiry for made-to-order equipment into a checked spec, a CAD drawing, a quote draft and a work order. Runs offline as a demo. Support for the Grok API is prepared.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "eval": "node evals/run.js",
+    "compare": "node evals/compare.js"
+  },
+  "dependencies": {
+    "@grok/sdk": "^0.2.17"
+  }
+}
