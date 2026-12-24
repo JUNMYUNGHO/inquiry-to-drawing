@@ -1,5 +1,7 @@
 # Inquiry to drawing
 
+**[Grok web experiment · 30 fictional inquiries](web-trial.md)** — When a customer specifies the handle, should a drawing assume a hinge position? The web response caught five errors but filled three fields that should have stayed blank. The write-up includes the original response and a local scoring script.
+
 A customer wants a 300 L drying oven with an interior measuring 600 × 500 × 700 mm. Those dimensions give 210 L. Which requirement should the drawing follow?
 
 Try a Korean or English request, answer follow-up questions and compare two draft drawings. **These examples are synthetic. Never fabricate from the output.**
