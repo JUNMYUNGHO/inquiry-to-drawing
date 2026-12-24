@@ -1,0 +1,141 @@
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("fonts/barlow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("fonts/barlow-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("fonts/barlow-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 500; font-display: swap; src: url("fonts/barlow-semi-condensed-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url("fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2"); }
+
+/* A drawing on a steel table. Colour comes from the CAD layers of the drawing itself;
+   the only extra colour is a yellow marker that shows what just changed.
+   The offline demo is drawn in dashed lines, Grok in solid ones, wherever they speak. */
+:root {
+  --table: #d9e0e3;
+  --paper: #fbfcfc;
+  --ink: #16323d;
+  --soft: #48616b;
+  --line: #a9b8be;
+  --dim: #1f5fbf;
+  --stop: #b52f26;
+  --marker: #ffd84d;
+  --body: Barlow, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --narrow: "Barlow Semi Condensed", "Arial Narrow", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--table); color: var(--ink); font: 400 16px/1.5 var(--body); }
+h1, h2, h3, p, ul, ol, fieldset { margin: 0; }
+h1 { font: 600 34px/1.1 var(--narrow); }
+h2 { font: 600 21px/1.2 var(--narrow); }
+h3 { font: 600 17px/1.3 var(--narrow); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--dim); outline-offset: 2px; }
+a { color: var(--dim); }
+
+.layout { display: grid; grid-template-columns: minmax(320px, 410px) minmax(0, 1fr); gap: 36px; max-width: 1660px; margin: 0 auto; padding: 32px 36px 56px; }
+.intake { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.intake header p { margin-top: 12px; max-width: 46ch; }
+
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+textarea, input:not([type=radio], [type=checkbox]), select { width: 100%; background: var(--paper); border: 1px solid var(--ink); border-radius: 2px; padding: 9px 11px; }
+textarea { resize: vertical; min-height: 104px; display: block; }
+button { background: var(--paper); border: 1px solid var(--ink); border-radius: 2px; padding: 9px 16px; font-weight: 600; cursor: pointer; }
+button.primary { background: var(--ink); color: var(--paper); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.hint, .gloss { font-size: 14px; color: var(--soft); }
+
+/* Mode */
+#mode { border: 0; padding: 0; display: grid; gap: 8px; }
+#mode legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+.choice { display: flex; gap: 11px; padding: 11px 13px; margin: 0; font-weight: 400; font-size: 15px; line-height: 1.4; border: 1.5px dashed var(--ink); border-radius: 2px; cursor: pointer; }
+.choice input { flex: none; width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--ink); }
+.choice b { display: block; font: 600 17px/1.3 var(--narrow); }
+.choice:has(input:checked) { background: var(--paper); }
+#grok-choice { border-style: solid; }
+#grok-choice:has(input:disabled) { border-color: var(--line); color: var(--soft); cursor: default; }
+
+.pick { margin-bottom: 16px; }
+.gloss { margin-top: 6px; }
+.send { display: flex; gap: 10px; margin-top: 16px; }
+
+/* Conversation */
+#thread { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+#thread li { padding-left: 14px; border-left: 3px solid var(--line); overflow-wrap: anywhere; }
+#thread li.offline { border-left: 3px dashed var(--ink); }
+#thread li.grok { border-left: 3px solid var(--ink); }
+#thread li.problem { border-left: 3px solid var(--stop); }
+#thread .said { white-space: pre-wrap; }
+#thread .who { font-weight: 500; font-size: 14px; color: var(--soft); }
+#thread details { margin-top: 6px; font-size: 14px; }
+#thread summary { cursor: pointer; color: var(--soft); }
+#thread pre { margin: 6px 0 0; font: 500 13.5px/1.5 var(--narrow); white-space: pre-wrap; }
+.source { font-size: 14px; }
+
+/* Result */
+main { min-width: 0; }
+#state { font-size: 15px; color: var(--soft); margin-bottom: 10px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-bottom: 12px; }
+.tabs button { background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; padding: 4px 0 6px; font: 600 19px/1.2 var(--narrow); color: var(--soft); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--ink); }
+.sheet { background: var(--paper); border: 1px solid var(--ink); aspect-ratio: 420 / 297; }
+.sheet svg { display: block; width: 100%; height: 100%; }
+.page, .empty { background: var(--paper); border: 1px solid var(--ink); padding: 30px 34px; min-height: 420px; }
+.page p.note { color: var(--stop); margin: 6px 0 18px; }
+.page h3 { margin: 28px 0 6px; }
+.page > p { max-width: 74ch; }
+.page p + p { margin-top: 10px; }
+.empty p { max-width: 60ch; margin-top: 8px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font: 500 16px/1.4 var(--narrow); }
+th, td { text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; border-color: var(--ink); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.was { color: var(--stop); }
+td.now { color: var(--dim); }
+tr.total td { border-bottom: 0; font-size: 20px; font-weight: 600; }
+td button { padding: 3px 10px; font-size: 14px; }
+.page ol { padding-left: 22px; }
+.page li { padding: 3px 0; }
+.between { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; margin-bottom: 14px; }
+.between label { font-size: 14px; margin-bottom: 3px; }
+.between select { width: 250px; max-width: 100%; text-overflow: ellipsis; }
+.between .files { margin-left: auto; }
+#view-compare table { margin-top: 18px; }
+
+.below { display: grid; grid-template-columns: minmax(290px, 5fr) minmax(0, 6fr); gap: 44px; margin-top: 32px; }
+#points { list-style: none; padding: 0; margin: 12px 0 30px; }
+#points li { padding: 2px 0 2px 14px; border-left: 3px solid var(--line); margin-bottom: 18px; }
+#points li.ask, #points li.stop { border-color: var(--stop); }
+#points li.changed { border-color: var(--marker); }
+#points b { display: block; font: 600 16px/1.35 var(--narrow); }
+.answers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+.answers button { padding: 6px 13px; font-weight: 500; text-align: left; }
+#approval { margin-top: 10px; display: grid; gap: 12px; }
+#approval .row { display: flex; gap: 10px; }
+#approval .row button { white-space: nowrap; }
+#approval .tick { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; margin: 0; }
+#approval .tick input { width: 18px; height: 18px; flex: none; margin-top: 3px; accent-color: var(--ink); }
+.files { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.hint { margin: 4px 0 14px; }
+.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 13px 18px; }
+.fields label { font-size: 14px; margin-bottom: 3px; }
+.fields .control { display: flex; align-items: center; gap: 8px; }
+.fields .control > * { min-width: 0; }
+.fields input:not([type=radio], [type=checkbox]), .fields select { padding: 6px 9px; }
+.fields .unit { font-size: 14px; color: var(--soft); flex: none; }
+.fields .changed input:not([type=radio], [type=checkbox]), .fields .changed select { background: var(--marker); }
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 24px 18px 48px; }
+  .intake header p { max-width: 64ch; }
+}
+@media (max-width: 760px) {
+  .below { grid-template-columns: minmax(0, 1fr); }
+  .sheet { overflow-x: auto; aspect-ratio: auto; }
+  .sheet svg { width: 820px; }
+  .page, .empty { padding: 22px 18px; }
+  .between .files { margin-left: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fields input, .fields select { transition: background-color .6s; }
+}
